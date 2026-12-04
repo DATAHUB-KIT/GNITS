@@ -47,3 +47,40 @@ summary=client.models.generate_content(
 )
 #########################################################3
 print(summary.text)
+###############################################3
+vs code editor hello gemini // install geni // install dotenv after that 
+create .env keep your key herer
+============================================================
+
+from google import genai
+from dotenv import load_dotenv
+import os
+
+# Load API key from .env
+load_dotenv()
+
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+
+# Initialize Gemini client
+client = genai.Client(api_key=GEMINI_API_KEY)
+
+# Send prompt to Gemini
+response = client.models.generate_content(
+    model="gemini-3.1-flash-lite",
+    contents="Hello Gemini! Explain Artificial Intelligence in simple words."
+)
+
+# Display response
+print("\n========== GEMINI AI RESPONSE ==========\n")
+print(response.text)
+
+
+
+
+
+
+
+
+
+
+
